@@ -4,6 +4,7 @@ from fastapi.middleware.cors import CORSMiddleware
 import uvicorn
 from setting import settings, ENV
 from app.core.handlers import register_exception_handlers
+from app.api.generateApi import router as generate_router
 import logging
 
 logger = logging.getLogger(__name__)
@@ -15,6 +16,8 @@ app = FastAPI(
 )
 
 register_exception_handlers(app)
+
+app.include_router(generate_router)
 
 # CORS 中间件配置
 app.add_middleware(
